@@ -37,7 +37,12 @@ const navLinks: {
     <SericLogo size="lg" href={localizedPath(lang, "/")} />
     <nav class="nav-links">
       {navLinks.map((l) => (
-        <a href={localizedPath(lang, l.to)}>{t(l.key)}</a>
+        <a
+          href={localizedPath(lang, l.to)}
+          {...(l.to === "/contact"
+            ? { "data-umami-event": "cta_contact", "data-umami-event-position": "nav" }
+            : {})}
+        >{t(l.key)}</a>
       ))}
     </nav>
     <div class="nav-switcher-dark">

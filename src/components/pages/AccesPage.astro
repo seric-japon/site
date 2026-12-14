@@ -91,7 +91,7 @@ const titleSize = isCJK(lang) ? "40px" : "46px";
                 <h3>{t("acces_addr_label")}</h3>
                 <p class="addr">{s.addr}</p>
                 <h3>{t("con_phone_label")}</h3>
-                <p class="phone"><a href={telHref(s.office)}>{s.office.phone}</a></p>
+                <p class="phone"><a href={telHref(s.office)} data-umami-event="phone_click" data-umami-event-office={s.office.id}>{s.office.phone}</a></p>
               </div>
               <div class="col">
                 {s.localAddr && (
@@ -117,15 +117,15 @@ const titleSize = isCJK(lang) ? "40px" : "46px";
 
             <div class="actions">
               <button type="button" data-print={s.office.id}>{t("acces_print")}</button>
-              <a href={directionsUrl(s.office, lang)} target="_blank" rel="noopener">
+              <a href={directionsUrl(s.office, lang)} target="_blank" rel="noopener" data-umami-event="directions_click" data-umami-event-office={s.office.id}>
                 {t("acces_directions")} <span aria-hidden="true">↗</span>
               </a>
               {s.office.altMap && (
-                <a href={s.office.altMap.url} target="_blank" rel="noopener">
+                <a href={s.office.altMap.url} target="_blank" rel="noopener" data-umami-event="naver_map_click" data-umami-event-office={s.office.id}>
                   {t(s.office.altMap.labelKey)} <span aria-hidden="true">↗</span>
                 </a>
               )}
-              <a href={`${formPath}#contact-form`}>{t("acces_form_link")} <span aria-hidden="true">→</span></a>
+              <a href={`${formPath}#contact-form`} data-umami-event="cta_contact" data-umami-event-position="acces_sheet" data-umami-event-office={s.office.id}>{t("acces_form_link")} <span aria-hidden="true">→</span></a>
             </div>
           </article>
         ))}
@@ -291,6 +291,17 @@ const titleSize = isCJK(lang) ? "40px" : "46px";
 
   // `afterprint` couvre Chrome/Firefox/Edge ; le matchMedia rattrape Safari,
   // sans quoi l'autre fiche resterait masquée à l'écran après impression.
+  // Mesure : `beforeprint` voit aussi bien le bouton (qui a déjà posé
+  // `data-print-only`) que Ctrl+P / le menu du navigateur (fiches = both).
+  // Un seul événement par impression, quel que soit le chemin.
+  window.addEventListener("beforeprint", () => {
+    const office = document.body.dataset.printOnly;
+    window.umami?.track("access_print", {
+      office: office || "both",
+      method: office ? "button" : "shortcut",
+    });
+  });
+
   window.addEventListener("afterprint", clear);
   const mql = window.matchMedia("print");
   mql.addEventListener?.("change", (e) => { if (!e.matches) clear(); });

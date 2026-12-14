@@ -96,6 +96,10 @@ function setupCookieBanner(): void {
   const decide = (value: "accepted" | "refused") => {
     try {
       localStorage.setItem(KEY, value);
+      // Umami lit cette clé avant chaque envoi : un refus coupe la mesure
+      // immédiatement, sans recharger la page.
+      if (value === "refused") localStorage.setItem("umami.disabled", "1");
+      else localStorage.removeItem("umami.disabled");
     } catch {
       /* ignore storage errors */
     }

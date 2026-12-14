@@ -41,7 +41,14 @@ const headingSize = isCJK(lang) ? "42px" : "48px";
           class:list={["card", { "is-link": href }]}
           data-row={i < 3 ? "top" : "bot"}
           data-col={(i % 3) + 1}
-          {...(href ? { href } : {})}
+          {...(href
+            ? {
+                href,
+                "data-umami-event": "home_card_click",
+                "data-umami-event-card": "solutions",
+                "data-umami-event-item": it.num,
+              }
+            : {})}
         >
           <div class="num">{it.num}</div>
           <h3 class="t">{it.t}</h3>

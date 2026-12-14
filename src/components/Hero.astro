@@ -45,7 +45,7 @@ const titleFontSize = isCJK(lang) ? "64px" : "76px";
       <p class="hero-sub">{t("hero_sub")}</p>
 
       <div class="hero-ctas">
-        <a href={localizedPath(lang, "/contact")} class="cta-primary">
+        <a href={localizedPath(lang, "/contact")} class="cta-primary" data-umami-event="cta_contact" data-umami-event-position="hero">
           {t("hero_cta_primary")} <span>→</span>
         </a>
         <a href={localizedPath(lang, "/solutions")} class="cta-secondary">{t("hero_cta_secondary")}</a>

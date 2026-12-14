@@ -9,14 +9,14 @@ const t = useTranslations(lang);
 const sectorsHref = localizedPath(lang, "/secteurs");
 
 const priority = [
-  { tt: t("sec_auto_t"), dd: t("sec_auto_d"), tag: t("sec_auto_tag"), img: "/images/sector-automobile.jpg", pos: "left center" },
-  { tt: t("sec_def_t"),  dd: t("sec_def_d"),  tag: t("sec_def_tag"),  img: "/images/sector-defense.jpg" },
+  { id: "auto", tt: t("sec_auto_t"), dd: t("sec_auto_d"), tag: t("sec_auto_tag"), img: "/images/sector-automobile.jpg", pos: "left center" },
+  { id: "def", tt: t("sec_def_t"),  dd: t("sec_def_d"),  tag: t("sec_def_tag"),  img: "/images/sector-defense.jpg" },
 ];
 const secondary = [
-  { tt: t("sec_aer_t"), dd: t("sec_aer_d"), img: "/images/sector-aerospace.jpg" },
-  { tt: t("sec_ene_t"), dd: t("sec_ene_d"), img: "/images/sector-energy.jpg" },
-  { tt: t("sec_mar_t"), dd: t("sec_mar_d"), img: "/images/sector-maritime.jpg" },
-  { tt: t("sec_met_t"), dd: t("sec_met_d"), img: "/images/sector-metals.jpg" },
+  { id: "aer", tt: t("sec_aer_t"), dd: t("sec_aer_d"), img: "/images/sector-aerospace.jpg" },
+  { id: "ene", tt: t("sec_ene_t"), dd: t("sec_ene_d"), img: "/images/sector-energy.jpg" },
+  { id: "mar", tt: t("sec_mar_t"), dd: t("sec_mar_d"), img: "/images/sector-maritime.jpg" },
+  { id: "met", tt: t("sec_met_t"), dd: t("sec_met_d"), img: "/images/sector-metals.jpg" },
 ];
 
 const headingSize = isCJK(lang) ? "42px" : "48px";
@@ -33,7 +33,7 @@ const headingSize = isCJK(lang) ? "42px" : "48px";
 
     <div class="priority" data-reveal-stagger>
       {priority.map((s) => (
-        <a class="prio-card" href={sectorsHref}>
+        <a class="prio-card" href={sectorsHref} data-umami-event="home_card_click" data-umami-event-card={s.id}>
           <div class="prio-img"><Img src={s.img} alt={s.tt} position={s.pos} /></div>
           <div class="prio-overlay" />
           <div class="prio-tag">{s.tag}</div>
@@ -47,7 +47,7 @@ const headingSize = isCJK(lang) ? "42px" : "48px";
 
     <div class="secondary">
       {secondary.map((s) => (
-        <a class="prio-card prio-card--sm" href={sectorsHref}>
+        <a class="prio-card prio-card--sm" href={sectorsHref} data-umami-event="home_card_click" data-umami-event-card={s.id}>
           <div class="prio-img"><Img src={s.img} alt={s.tt} /></div>
           <div class="prio-overlay" />
           <div class="prio-body">
@@ -57,7 +57,7 @@ const headingSize = isCJK(lang) ? "42px" : "48px";
         </a>
       ))}
 
-      <a class="prio-card prio-card--wide" href={sectorsHref}>
+      <a class="prio-card prio-card--wide" href={sectorsHref} data-umami-event="home_card_click" data-umami-event-card="culture">
         <div class="prio-img"><Img src="/images/culture-coree.jpg" alt={t("sec_cul_t")} /></div>
         <div class="prio-overlay" />
         <div class="prio-body">

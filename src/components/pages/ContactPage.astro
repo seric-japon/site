@@ -151,12 +151,18 @@ const titleSize = isCJK(lang) ? "44px" : "52px";
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
+        // Jamais de champ du formulaire dans un événement (données personnelles).
+        window.umami?.track("contact_submit");
         if (status) {
           status.textContent = status.dataset.success ?? "";
           status.classList.remove("is-error");
           status.hidden = false;
         }
-      } catch {
+      } catch (err) {
+        // Code HTTP (404 = détection de formulaires Netlify désactivée) ou
+        // « network » si la requête n'est même pas partie.
+        const code = err instanceof Error && /^\d+$/.test(err.message) ? err.message : "network";
+        window.umami?.track("contact_error", { status: code });
         if (status) {
           status.textContent = status.dataset.error ?? "";
           status.classList.add("is-error");

@@ -64,11 +64,19 @@ const ogImageUrl = ogImage
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    {/* Umami (cookieless). `data-domains` : rien n'est compté hors du domaine
+        de prod (dev, preview, deploy previews Netlify). `data-tag` : langue de
+        la PAGE sur chaque vue et événement — le rapport « Langues » d'Umami
+        donne celle du navigateur, et le FR n'a pas de préfixe d'URL. Un
+        visiteur qui refuse le bandeau cookies est exclu via
+        `localStorage["umami.disabled"]` (site.ts). */}
     <script
     is:inline
     defer
     src="https://cloud.umami.is/script.js"
     data-website-id="f8ff7cb5-7dac-4b3d-baca-72a0beb1e6c2"
+    data-domains="www.seric-japon.com"
+    data-tag={lang}
     ></script>
     {/* Bandeau déménagement déjà fermé : masqué avant le premier rendu. */}
     <script is:inline>

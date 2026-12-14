@@ -94,6 +94,9 @@ function setupCookieBanner(): void {
   banner.hidden = false;
 
   const decide = (value: "accepted" | "refused") => {
+    // AVANT d'écrire `umami.disabled` : Umami vérifie la clé au moment de
+    // l'appel, un refus enregistré d'abord ne serait jamais compté.
+    window.umami?.track("cookie_choice", { value });
     try {
       localStorage.setItem(KEY, value);
       // Umami lit cette clé avant chaque envoi : un refus coupe la mesure

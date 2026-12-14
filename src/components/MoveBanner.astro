@@ -20,9 +20,9 @@ const t = useTranslations(lang);
 <div class="move-banner" data-move-banner role="region" aria-label={t("move_banner_link")}>
   <p>
     <span>{t("move_banner")}</span>
-    <a href={`${localizedPath(lang, "/acces")}#tokyo`}>{t("move_banner_link")} <span aria-hidden="true">→</span></a>
+    <a href={`${localizedPath(lang, "/acces")}#tokyo`} data-umami-event="move_banner_click">{t("move_banner_link")} <span aria-hidden="true">→</span></a>
   </p>
-  <button type="button" data-move-banner-close aria-label={t("move_banner_close")}>
+  <button type="button" data-move-banner-close data-umami-event="move_banner_dismiss" aria-label={t("move_banner_close")}>
     <span aria-hidden="true">×</span>
   </button>
 </div>

@@ -44,6 +44,14 @@ const fontSize = compact ? "11px" : "12px";
         href={localizedPath(l.code, path)}
         data-lang-link={l.code}
         aria-current={active ? "true" : undefined}
+        {...(active
+          ? {}
+          : {
+              "data-umami-event": "lang_switch",
+              "data-umami-event-from": current,
+              "data-umami-event-to": l.code,
+              "data-umami-event-page": path,
+            })}
         style={`padding:${pad}; font-size:${fontSize}; background:${bg}; color:${fg};`}
       >{l.label}</a>
     );
